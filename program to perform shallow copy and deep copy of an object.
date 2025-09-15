@@ -1,0 +1,67 @@
+package copyexample;
+
+import java.util.Arrays;
+class Person implements Cloneable {
+ private String name;
+ private int age;
+ private int[] marks; 
+
+ public Person(String name, int age, int[] marks) {
+     this.name = name;
+     this.age = age;
+     this.marks = marks;
+ }
+ @Override
+ protected Object clone() throws CloneNotSupportedException {
+     return super.clone(); 
+ }
+ public Person deepCopy() {
+     int[] copiedMarks = Arrays.copyOf(this.marks, this.marks.length);
+     return new Person(this.name, this.age, copiedMarks);
+ }
+ public void display() {
+     System.out.println("Name: " + name + ", Age: " + age + ", Marks: " + Arrays.toString(marks));
+ }
+
+ public int[] getMarks() {
+     return marks;
+ }
+ public static void main(String[] args) {
+     int[] marks = {90, 85, 92};
+     Person original = new Person("Alice", 20, marks);
+
+     // Shallow Copy
+     Person shallowCopy = null;
+     try {
+         shallowCopy = (Person) original.clone();
+     } catch (CloneNotSupportedException e) {
+         e.printStackTrace();
+     }
+
+     // Deep Copy
+     Person deepCopy = original.deepCopy();
+
+     System.out.println("Original Object:");
+     original.display();
+
+     System.out.println("\nShallow Copy:");
+     shallowCopy.display();
+
+     System.out.println("\nDeep Copy:");
+     deepCopy.display();
+
+     // Modify original marks
+     original.getMarks()[0] = 50;
+
+     System.out.println("\nAfter modifying original marks:");
+
+     System.out.println("Original Object:");
+     original.display();
+
+     System.out.println("Shallow Copy (affected):");
+     shallowCopy.display();
+
+     System.out.println("Deep Copy (not affected):");
+     deepCopy.display();
+ }
+}
